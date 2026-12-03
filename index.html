@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué kwami te elige?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d8352a;--ink:#1d1416;--pink:#f3b4c2;--rose:#e0728f;--cream:#fdf0ee;--mauve:#a98f8f;--sepia:#6f5659;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{color-scheme:light}
+body{margin:0;min-height:100vh;font-family:Quicksand,"Trebuchet MS",sans-serif;color:var(--ink);background:radial-gradient(circle at 12px 12px,rgba(29,20,22,.12) 5px,transparent 6px) 0 0/44px 44px,linear-gradient(180deg,#bba6a4,#8d7274);background-color:var(--mauve);display:flex;justify-content:center;padding:20px 14px 40px}
+.tower{position:fixed;left:50%;bottom:0;width:min(420px,90vw);transform:translateX(-50%);opacity:.16;pointer-events:none}
+main{position:relative;width:100%;max-width:560px}
+.card{background:var(--cream);border:3px solid var(--ink);border-radius:28px;padding:26px 22px 24px;box-shadow:8px 8px 0 var(--ink);position:relative;background-image:radial-gradient(circle at 8px 8px,rgba(216,53,42,.13) 3px,transparent 4px);background-size:28px 28px}
+.badge{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:var(--pink);border:3px dashed var(--ink);display:grid;place-items:center;font-size:26px;outline:5px solid var(--cream)}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;margin:14px 0 10px;line-height:1.15;text-align:center}
+h1{font-size:clamp(30px,8vw,42px);color:var(--red)}
+h2{font-size:clamp(21px,5.4vw,26px)}
+p{line-height:1.5;margin:0 0 14px}
+.center{text-align:center}
+.deco{font-size:28px;letter-spacing:6px;text-align:center;margin:8px 0 16px}
+button{font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.go{display:block;margin:12px auto 0;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:13px 30px;font-size:18px;box-shadow:4px 4px 0 var(--ink)}
+.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.track{position:relative;height:14px;border-radius:999px;background:#fff;border:2px solid var(--ink);margin:6px 4px 4px}
+.fill{height:100%;border-radius:999px;background:repeating-linear-gradient(90deg,var(--red) 0 10px,var(--ink) 10px 14px);transition:width .35s}
+.bug{position:absolute;top:-13px;font-size:22px;transform:translateX(-50%);transition:left .35s}
+.count{text-align:center;font-size:14px;margin:0 0 4px;font-weight:700}
+.opts{display:grid;gap:11px;margin-top:16px}
+.opt{text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:13px 16px;font-size:16px;line-height:1.35;transition:background .15s,transform .15s}
+.opt:hover{background:var(--pink)}
+.opt.sel{background:var(--red);color:#fff;transform:scale(.98)}
+.big{font-size:84px;text-align:center;line-height:1;margin-top:8px}
+.name{font-size:clamp(38px,11vw,54px);margin:6px 0}
+.tag{display:block;width:fit-content;margin:0 auto 14px;background:var(--ink);color:var(--cream);border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700}
+.bars{margin:18px 0 6px;display:grid;gap:9px}
+.row{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.bar{height:16px;border-radius:999px;background:#fff;border:2px solid var(--ink);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose)}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="tower" viewBox="0 0 200 300" aria-hidden="true"><path fill="#3a2a2c" d="M100 0 L108 60 L120 60 L132 150 L142 150 L165 300 L132 300 L122 250 L78 250 L68 300 L35 300 L58 150 L68 150 L80 60 L92 60Z"/></svg>
+<main>
+  <section class="card" id="intro">
+    <div class="badge">🐞</div>
+    <h1>¿Qué kwami te elige?</h1>
+    <div class="deco">🌸 🍒 🍦 🌸</div>
+    <p class="center">Responde 20 preguntas sobre cómo eres y qué te gusta. Al final, un kwami de Miraculous te va a elegir como su portadora.</p>
+    <button class="go" id="start">Empezar el test</button>
+  </section>
+
+  <section class="card hide" id="quiz">
+    <div class="badge">🌸</div>
+    <p class="count" id="count"></p>
+    <div class="track"><div class="fill" id="fill"></div><span class="bug" id="bug">🐞</span></div>
+    <h2 id="q"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="card hide" id="result">
+    <div class="badge" id="rbadge">🐞</div>
+    <span class="tag" style="margin-top:14px">Tu kwami es</span>
+    <div class="big" id="remoji"></div>
+    <h1 class="name" id="rname"></h1>
+    <p class="center" id="rpower" style="font-weight:700"></p>
+    <p id="rdesc"></p>
+    <div class="bars" id="bars"></div>
+    <button class="go" id="again">Hacer el test otra vez</button>
+  </section>
+</main>
+<script>
+const K=[
+{n:"Tikki",e:"🐞",p:"Kwami de la Creación",d:"Eres creativa, dulce y valiente. Siempre tienes una idea para arreglar las cosas, crees en la gente y te da pena fallarle a quienes quieres. Tikki te elige porque tu corazón crea cosas buenas donde quiera que vas."},
+{n:"Plagg",e:"🐈‍⬛",p:"Kwami de la Destrucción",d:"Eres traviesa, relajada y muy graciosa. Odias las reglas aburridas, amas los snacks y tu encanto es imposible de ignorar. Plagg te elige porque detrás de tanta broma hay una lealtad enorme."},
+{n:"Wayzz",e:"🐢",p:"Kwami de la Protección",d:"Eres sabia, paciente y cuidas a todos. Piensas antes de actuar y tus amigos saben que contigo están a salvo. Wayzz te elige por tu calma y tu sentido del deber."},
+{n:"Trixx",e:"🦊",p:"Kwami de la Ilusión",d:"Eres juguetona, astuta y el alma de la fiesta. Nunca te quedas sin una idea ingeniosa y haces que todo se vea más divertido. Trixx te elige porque con tu energía la vida nunca es aburrida."},
+{n:"Pollen",e:"🐝",p:"Kwami de la Subyugación",d:"Eres ambiciosa, organizada y nacida para liderar. Te gusta que las cosas salgan bien y tienes la fuerza para lograrlo. Pollen te elige porque sabes hacia dónde vas."},
+{n:"Nooroo",e:"🦋",p:"Kwami de la Transmisión",d:"Eres sensible, observadora y muy empática. Hablas poco pero entiendes mucho, y tus palabras llegan al fondo de la gente. Nooroo te elige por tu delicadeza y tu fuerza silenciosa."},
+{n:"Duusu",e:"🦚",p:"Kwami de la Emoción",d:"Eres expresiva, cariñosa y sientes todo en grande. Te importa que te quieran y que se sientan comprendidos. Duusu te elige porque tus emociones pintan de colores a todos a tu alrededor."},
+{n:"Longg",e:"🐉",p:"Kwami del Viento",d:"Eres libre, tranquila y de carácter fuerte. Te mueves a tu ritmo, tienes mucha sabiduría interior y no te dejas controlar. Longg te elige porque eres como el viento: imposible de detener."}
+];
+// cada opción: [texto, kwami con 2 puntos, kwami con 1 punto]  (0 Tikki,1 Plagg,2 Wayzz,3 Trixx,4 Pollen,5 Nooroo,6 Duusu,7 Longg)
+const Q=[
+["¿Cuál es tu plan ideal de sábado?",[["Crear algo: dibujar, coser u hornear",0,5],["Quedarme en la cama con snacks",1,6],["Salir a ayudar a mis amigos",2,0],["Inventar un juego o una broma con mi grupo",3,1]]],
+["¿Cómo eres en un grupo de amigos?",[["La que une a todos",0,2],["La que hace reír",3,1],["La que organiza y decide",4,7],["La que observa y escucha",5,6]]],
+["¿Cuál es tu postre favorito?",[["Macarons de fresa",0,6],["Queso con lo que sea",1,3],["Fruta con miel",4,2],["Helado de tres sabores",7,5]]],
+["¿Cuál es tu mayor defecto?",[["Me da pena atreverme",0,5],["Soy un poco floja",1,3],["Me cuesta soltar el control",4,2],["Me preocupo demasiado por los demás",2,5]]],
+["¿Qué color te representa?",[["Rojo cereza",0,4],["Negro y morado",1,5],["Verde jade",2,7],["Azul pavo real",6,3]]],
+["¿Cuál es tu mayor talento?",[["Inventar y crear cosas bonitas",0,6],["Salir de los problemas con astucia",1,3],["Escuchar y aconsejar",2,6],["Convencer a quien sea",4,3]]],
+["Hay un problema inesperado. ¿Qué haces?",[["Improviso sobre la marcha",1,0],["Hago un plan paso a paso",2,4],["Distraigo a todos con algo ingenioso",3,5],["Me calmo y espero el momento justo",7,2]]],
+["¿Cuál es tu animal favorito?",[["Los gatitos",1,6],["Las mariquitas",0,4],["Las tortugas o los dragones",2,7],["Los zorros o las mariposas",3,5]]],
+["¿Qué superpoder elegirías?",[["Crear lo que imagine",0,5],["Hacer ilusiones y trucos",3,6],["Proteger a quien quiera",2,0],["Controlar el viento y volar",7,4]]],
+["¿Cómo es tu estilo?",[["Lunares y todo muy cute",0,6],["Todo negro, cómodo",1,3],["Elegante y minimalista",5,2],["Colorido y llamativo",4,3]]],
+["¿Qué es lo más importante en una amistad?",[["Lealtad",2,0],["Diversión",1,3],["Confianza total",5,7],["Sentirnos comprendidas",6,0]]],
+["Es un día de lluvia. ¿Qué haces?",[["Manualidades",0,5],["Dormir toda la tarde",1,2],["Ver series con amigas",6,3],["Salir a pisar charcos",7,4]]],
+["¿Cuál es tu mayor miedo?",[["Fallarle a los demás",0,2],["Aburrirme",1,3],["Perder el control",4,7],["Que me juzguen",5,6]]],
+["¿Cómo dices “te quiero”?",[["Con detalles hechos a mano",0,6],["Con bromas y apodos",1,3],["Cuidando a esa persona",2,4],["Con mensajes largos y sinceros",5,6]]],
+["En una fiesta, ¿dónde estás?",[["Bailando en la pista",3,4],["En la mesa de snacks",1,0],["Platicando algo profundo con alguien",5,2],["Organizando todo",4,0]]],
+["¿Qué imagen te representa más?",[["Una flor de cerezo",0,6],["Una noche de luna",1,5],["Un jardín con abejas",4,2],["Viento en la montaña",7,3]]],
+["¿Cómo te describen tus amigos?",[["Dulce y valiente",0,2],["Sarcástica y encantadora",1,3],["Sabia y paciente",7,2],["Ambiciosa y brillante",4,6]]],
+["Si tuvieras un poder, ¿para qué lo usarías?",[["Para mejorar el mundo",0,2],["Para divertirme",1,3],["Para que me quieran",6,5],["Para que me respeten",4,7]]],
+["¿Cómo tomas decisiones?",[["Con el corazón",0,6],["Con intuición traviesa",1,3],["Analizando todo",2,7],["Pensando en lo que pasará después",5,4]]],
+["¿Cuál sería tu lugar ideal?",[["París de noche",0,1],["Un pueblo tranquilo",2,7],["Una ciudad llena de luces y fiestas",3,6],["Un bosque lleno de mariposas",5,4]]]
+];
+const $=id=>document.getElementById(id);
+let i=0,s=[];
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
+function start(){i=0;s=K.map(()=>0);show("quiz");ask()}
+function ask(){
+  const pct=i/Q.length*100;
+  $("count").textContent="Pregunta "+(i+1)+" de "+Q.length;
+  $("fill").style.width=pct+"%";$("bug").style.left=Math.max(pct,3)+"%";
+  $("q").textContent=Q[i][0];
+  const box=$("opts");box.innerHTML="";
+  Q[i][1].forEach(o=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=o[0];
+    b.onclick=()=>{b.classList.add("sel");s[o[1]]+=2;s[o[2]]+=1;
+      box.querySelectorAll("button").forEach(x=>x.disabled=true);
+      setTimeout(()=>{i++;i<Q.length?ask():end()},260)};
+    box.appendChild(b);
+  });
+}
+function end(){
+  const order=K.map((k,n)=>n).sort((a,b)=>s[b]-s[a]);
+  const w=K[order[0]],top=s[order[0]]||1;
+  $("remoji").textContent=w.e;$("rbadge").textContent=w.e;
+  $("rname").textContent=w.n;$("rpower").textContent=w.p;$("rdesc").textContent=w.d;
+  $("bars").innerHTML=order.slice(0,3).map(n=>{
+    const p=Math.round(s[n]/top*100);
+    return '<div class="row"><span>'+K[n].e+" "+K[n].n+'</span><div class="bar"><i style="width:'+p+'%"></i></div><span>'+p+'%</span></div>';
+  }).join("");
+  show("result");
+}
+$("start").onclick=start;$("again").onclick=()=>show("intro");
+</script>
+</body>
+</html>
